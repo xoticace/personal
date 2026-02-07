@@ -6,237 +6,242 @@
 <title>Interactive Systems Project</title>
 
 <style>
-  body {
-    margin: 0;
-    height: 100vh;
-    font-family: 'Segoe UI', sans-serif;
-    overflow: hidden;
-  }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
 
-  button {
-    padding: 14px 30px;
-    border: none;
-    border-radius: 30px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-  }
+/* ---------- BUTTONS ---------- */
+button {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover { transform: scale(1.08); }
 
-  button:hover { transform: scale(1.08); }
+/* ---------- DECOY PAGE ---------- */
+#decoy {
+  background: #f4f6fb;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-  /* ================= DECOY PAGE ================= */
-  #decoy {
-    background: #f4f6fb;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+.decoy-content {
+  background: white;
+  padding: 45px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  max-width: 520px;
+}
 
-  .decoy-content {
-    background: white;
-    padding: 45px;
-    border-radius: 18px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-    max-width: 520px;
-  }
+.decoy-content h1 { margin-top: 0; color: #2c3e50; }
+.decoy-content p, li { color: #555; line-height: 1.6; }
 
-  .decoy-content h1 {
-    margin-top: 0;
-    color: #2c3e50;
-  }
+.proceed {
+  margin-top: 25px;
+  background: #4b6cb7;
+  color: white;
+}
 
-  .decoy-content h3 {
-    margin-bottom: 5px;
-  }
+/* ---------- VALENTINE PAGE ---------- */
+#valentine {
+  display: none;
+  background: linear-gradient(135deg, #ff9ad5, #b983ff);
+  min-height: 100vh;
+  position: relative;
+  color: white;
+  padding-bottom: 120px;
+}
 
-  .decoy-content p, li {
-    color: #555;
-    line-height: 1.6;
-  }
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 140px 20px 60px;
+}
 
-  .decoy-content ul {
-    padding-left: 18px;
-  }
+.content h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
 
-  .proceed {
-    margin-top: 25px;
-    background: #4b6cb7;
-    color: white;
-  }
+.content p {
+  font-size: 20px;
+  margin-bottom: 40px;
+}
 
-  /* ================= VALENTINE PAGE ================= */
-  #valentine {
-    display: none;
-    background: linear-gradient(135deg, #ff9ad5, #b983ff);
-    height: 100vh;
-    position: relative;
-    color: white;
-  }
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
 
-  .content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    top: 28%;
-    padding: 0 20px;
-  }
+.yes {
+  background: #ff5fa2;
+  color: white;
+}
 
-  .content h1 {
-    font-size: 42px;
-    margin-bottom: 10px;
-  }
+.no {
+  background: rgba(255,255,255,0.85);
+  color: #333;
+}
 
-  .content p {
-    font-size: 20px;
-    margin-bottom: 35px;
-  }
+/* ---------- ERROR PAGE ---------- */
+#error {
+  display: none;
+  background: #0f0f1a;
+  color: #ffb3c7;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
 
-  .choices {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
+.error-box {
+  max-width: 420px;
+}
 
-  .yes {
-    background: #ff5fa2;
-    color: white;
-  }
+.error-box h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
 
-  .ofcourse {
-    background: #ffd1e8;
-    color: #6a1b4d;
-    display: none;
-  }
+.error-box p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
 
-  .no {
-    background: rgba(255,255,255,0.8);
-    color: #333;
-  }
+.try-again {
+  background: #ff5fa2;
+  color: white;
+}
 
-  /* Floating hearts & petals */
-  .float {
-    position: absolute;
-    animation: floatUp 8s linear infinite;
-    opacity: 0.8;
-  }
+/* ---------- FLOATING HEARTS ---------- */
+.float {
+  position: absolute;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.8;
+}
 
-  @keyframes floatUp {
-    from {
-      transform: translateY(100vh) rotate(0deg);
-      opacity: 1;
-    }
-    to {
-      transform: translateY(-10vh) rotate(360deg);
-      opacity: 0;
-    }
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 1;
   }
-
-  /* Fade text */
-  .fade {
-    animation: fadeIn 1.2s ease;
+  to {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
   }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+}
 </style>
 </head>
 
 <body>
 
-<!-- ================= DECOY PAGE ================= -->
+<!-- ===== DECOY PAGE ===== -->
 <div id="decoy">
   <div class="decoy-content">
     <h1>Interactive Systems Design</h1>
-    <h3>Course:</h3>
-    <p>Diploma in Business Information Technology</p>
-
-    <h3>Project Overview</h3>
-    <p>
-      This project demonstrates the use of HTML, CSS, and JavaScript
-      to create an interactive, user-driven web experience with
-      dynamic content rendering.
-    </p>
-
-    <h3>Objectives</h3>
-    <ul>
-      <li>Apply DOM manipulation techniques</li>
-      <li>Implement UI transitions and animations</li>
-      <li>Create a multi-stage user flow</li>
-    </ul>
-
-    <h3>Tools Used</h3>
-    <p>HTML5, CSS3, Vanilla JavaScript</p>
-
-    <p><em>Lecturer’s note: Click below to view the interactive demo.</em></p>
-
+    <p><strong>Course:</strong> Diploma in Business Information Technology</p>
+    <p>This project demonstrates UI logic, state changes, and transitions.</p>
+    <p><em>Click below to view the interactive demo.</em></p>
     <button class="proceed" onclick="enterValentine()">Proceed to Demo</button>
   </div>
 </div>
 
-<!-- ================= VALENTINE PAGE ================= -->
+<!-- ===== VALENTINE PAGE ===== -->
 <div id="valentine">
-  <div class="content fade" id="content">
-    <h1>Hey Natalie 💖</h1>
-    <p>Will you be my Valentine?</p>
+  <div class="content">
+    <h1>Hey My Love 💖</h1>
+    <p>From the moment you walked into my life, love stopped being a word and became a feeling. A feeling I wake up with. A feeling I carry through every ordinary day and every difficult one. With you, the world feels warmer, calmer, more meaningful — like I finally found the place my heart was always looking for.
 
-    <div class="choices" id="choices">
+You are my peace when life gets loud.
+My joy when days feel heavy.
+My best friend, my safe place, my greatest blessing.
+
+I love the way you laugh without holding back.
+The way you care so deeply, even when no one is watching.
+The way you make love feel effortless and real.
+Loving you has taught me patience, kindness, and a deeper version of myself I didn’t know existed.
+
+Every memory we’ve made is something I want to keep building on. Every dream I have, I picture you in it — not beside me for a moment, but with me for a lifetime.
+
+So today, on Valentine’s Day — a day about love — I’m choosing to be brave and honest about mine.
+
+Natalie, I don’t just want to love you today.
+I want to choose you every day.
+To grow with you, laugh with you, stand with you, and build a future where love is our foundation.
+
+Will you be my Valentine not just for today,
+but for all the days that follow?</p>
+    <div class="choices">
       <button class="yes" onclick="yes()">Yes 💕</button>
-      <button class="no" id="noBtn" onclick="no()">No</button>
-      <button class="ofcourse" id="ofCourseBtn" onclick="yes()">Of course 💖</button>
+      <button class="no" onclick="showError()">No</button>
     </div>
   </div>
 </div>
 
+<!-- ===== ERROR PAGE ===== -->
+<div id="error">
+  <div class="error-box">
+    <h1>⚠ Error</h1>
+    <p>Wrong selection detected.<br>Please try again.</p>
+    <button class="try-again" onclick="backToValentine()">Try Again</button>
+  </div>
+</div>
+
 <script>
-  const decoy = document.getElementById("decoy");
-  const valentine = document.getElementById("valentine");
-  const noBtn = document.getElementById("noBtn");
-  const ofCourseBtn = document.getElementById("ofCourseBtn");
-  const content = document.getElementById("content");
+const decoy = document.getElementById("decoy");
+const valentine = document.getElementById("valentine");
+const errorPage = document.getElementById("error");
 
-  function enterValentine() {
-    decoy.style.display = "none";
-    valentine.style.display = "block";
-  }
+/* ---------- PAGE SWITCHING ---------- */
+function enterValentine() {
+  decoy.style.display = "none";
+  valentine.style.display = "block";
+}
 
-  function no() {
-    noBtn.remove();
-    ofCourseBtn.style.display = "inline-block";
+function showError() {
+  valentine.style.display = "none";
+  errorPage.style.display = "flex";
+}
 
-    content.innerHTML = `
-      <h1 class="fade">Natalie… 💗</h1>
-      <p class="fade">I think we both know what the answer is.</p>
-      <div class="choices">
-        <button class="yes" onclick="yes()">Yes 💕</button>
-        <button class="ofcourse" onclick="yes()">Of course 💖</button>
-      </div>
-    `;
-  }
+function backToValentine() {
+  errorPage.style.display = "none";
+  valentine.style.display = "block";
+}
 
-  function yes() {
-    content.innerHTML = `
-      <h1 class="fade">Happy Valentine’s Day 💘</h1>
-      <p class="fade">
-        I’m really glad it’s you, Natalie.<br/>
-        Today and every day.
-      </p>
-    `;
-  }
+function yes() {
+  document.querySelector(".content").innerHTML = `
+    <h1>Happy Valentine’s My Love, I will always choose you 💘</h1>
+    <p>
+      I’m really glad it’s you, Natalie.<br>
+      Today and every day I love you so much.
+    </p>
+  `;
+}
 
-  function createFloat() {
-    const el = document.createElement("div");
-    el.className = "float";
-    el.innerHTML = Math.random() > 0.5 ? "❤️" : "🌸";
-    el.style.left = Math.random() * 100 + "vw";
-    el.style.fontSize = Math.random() * 22 + 18 + "px";
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 8000);
-  }
-
-  setInterval(createFloat, 450);
+/* ---------- FLOATING HEARTS ---------- */
+function createFloat() {
+  const el = document.createElement("div");
+  el.className = "float";
+  el.innerHTML = Math.random() > 0.5 ? "❤️" : "🌸";
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = Math.random() * 22 + 18 + "px";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 8000);
+}
+setInterval(createFloat, 450);
 </script>
 
 </body>
